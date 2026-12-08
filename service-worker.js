@@ -1,9 +1,9 @@
 /* 妊娠・授乳中 薬剤チェック
    Network-first Service Worker
-   Version: 20260505-1612
+   Version: 20261209-0900
 */
 
-const CACHE_NAME = "pregnancy-lactation-checker-20260515-1100";
+const CACHE_NAME = "pregnancy-lactation-checker-20261209-0900";
 
 const APP_SHELL = [
   "./",

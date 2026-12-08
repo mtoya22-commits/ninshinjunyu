@@ -1,10 +1,132 @@
 const PIN_HASH = "3472adbbcb9677d1b45365d37d96d1c33217d745567577fd9bd5c2766a258320";
     const PIN_SESSION_KEY = "pregnancyLactationPinUnlocked";
 
+    // === 共有状態とDOM参照（旧 data-drugs.js 末尾から移動） ===
+    const input = document.getElementById("searchInput");
+    const suggestionsEl = document.getElementById("suggestions");
+    const resultEl = document.getElementById("result");
+    const clearBtn = document.getElementById("clearBtn");
+    const classButtonsEl = document.getElementById("classButtons");
+    const selectedChipsEl = document.getElementById("selectedChips");
+    const selectedCountEl = document.getElementById("selectedCount");
+    const auditBtn = document.getElementById("auditBtn");
+    const clearSelectedBtn = document.getElementById("clearSelectedBtn");
+    const searchStatusEl = document.getElementById("searchStatus");
+    const bottomAuditBtn = document.getElementById("bottomAuditBtn");
+    const bottomSelectedCountEl = document.getElementById("bottomSelectedCount");
+    const collapseSearchBtn = document.getElementById("collapseSearchBtn");
+    const searchBody = document.getElementById("searchBody");
+    const modePregnancyBtn = document.getElementById("modePregnancyBtn");
+    const modeLactationBtn = document.getElementById("modeLactationBtn");
+    const openBulkBtn = document.getElementById("openBulkBtn");
+    const bulkModal = document.getElementById("bulkModal");
+    const closeBulkBtn = document.getElementById("closeBulkBtn");
+    const cancelBulkBtn = document.getElementById("cancelBulkBtn");
+    const bulkInput = document.getElementById("bulkInput");
+    const bulkStatus = document.getElementById("bulkStatus");
+    const bulkPreview = document.getElementById("bulkPreview");
+    const addBulkBtn = document.getElementById("addBulkBtn");
+    const antibioticCategoryBtn = document.getElementById("antibioticCategoryBtn");
+    const antibioticCount = document.getElementById("antibioticCount");
+    const antibioticSubPanel = document.getElementById("antibioticSubPanel");
+    const closeSubPanelBtn = document.getElementById("closeSubPanelBtn");
+    const antibioticSubButtons = document.getElementById("antibioticSubButtons");
+    const antiviralCategoryBtn = document.getElementById("antiviralCategoryBtn");
+    const antiviralCount = document.getElementById("antiviralCount");
+    const antiviralSubPanel = document.getElementById("antiviralSubPanel");
+    const closeAntiviralSubPanelBtn = document.getElementById("closeAntiviralSubPanelBtn");
+    const antiviralSubButtons = document.getElementById("antiviralSubButtons");
+
+    // 以下9カテゴリ分は未宣言のまま id 名で参照されていた要素（明示的に取得するよう統一）
+    const analgesicCategoryBtn = document.getElementById("analgesicCategoryBtn");
+    const analgesicCount = document.getElementById("analgesicCount");
+    const analgesicSubPanel = document.getElementById("analgesicSubPanel");
+    const closeAnalgesicSubPanelBtn = document.getElementById("closeAnalgesicSubPanelBtn");
+    const analgesicSubButtons = document.getElementById("analgesicSubButtons");
+    const antiallergyCategoryBtn = document.getElementById("antiallergyCategoryBtn");
+    const antiallergyCount = document.getElementById("antiallergyCount");
+    const antiallergySubPanel = document.getElementById("antiallergySubPanel");
+    const closeAntiallergySubPanelBtn = document.getElementById("closeAntiallergySubPanelBtn");
+    const antiallergySubButtons = document.getElementById("antiallergySubButtons");
+    const diabetesCategoryBtn = document.getElementById("diabetesCategoryBtn");
+    const diabetesCount = document.getElementById("diabetesCount");
+    const diabetesSubPanel = document.getElementById("diabetesSubPanel");
+    const closeDiabetesSubPanelBtn = document.getElementById("closeDiabetesSubPanelBtn");
+    const diabetesSubButtons = document.getElementById("diabetesSubButtons");
+    const lipidCategoryBtn = document.getElementById("lipidCategoryBtn");
+    const lipidCount = document.getElementById("lipidCount");
+    const lipidSubPanel = document.getElementById("lipidSubPanel");
+    const closeLipidSubPanelBtn = document.getElementById("closeLipidSubPanelBtn");
+    const lipidSubButtons = document.getElementById("lipidSubButtons");
+    const thyroidCategoryBtn = document.getElementById("thyroidCategoryBtn");
+    const thyroidCount = document.getElementById("thyroidCount");
+    const thyroidSubPanel = document.getElementById("thyroidSubPanel");
+    const closeThyroidSubPanelBtn = document.getElementById("closeThyroidSubPanelBtn");
+    const thyroidSubButtons = document.getElementById("thyroidSubButtons");
+    const boneCategoryBtn = document.getElementById("boneCategoryBtn");
+    const boneCount = document.getElementById("boneCount");
+    const boneSubPanel = document.getElementById("boneSubPanel");
+    const closeBoneSubPanelBtn = document.getElementById("closeBoneSubPanelBtn");
+    const boneSubButtons = document.getElementById("boneSubButtons");
+    const cvCategoryBtn = document.getElementById("cvCategoryBtn");
+    const cvCount = document.getElementById("cvCount");
+    const cvSubPanel = document.getElementById("cvSubPanel");
+    const closeCvSubPanelBtn = document.getElementById("closeCvSubPanelBtn");
+    const cvSubButtons = document.getElementById("cvSubButtons");
+    const respCategoryBtn = document.getElementById("respCategoryBtn");
+    const respCount = document.getElementById("respCount");
+    const respSubPanel = document.getElementById("respSubPanel");
+    const closeRespSubPanelBtn = document.getElementById("closeRespSubPanelBtn");
+    const respSubButtons = document.getElementById("respSubButtons");
+    const giCategoryBtn = document.getElementById("giCategoryBtn");
+    const giCount = document.getElementById("giCount");
+    const giSubPanel = document.getElementById("giSubPanel");
+    const closeGiSubPanelBtn = document.getElementById("closeGiSubPanelBtn");
+    const giSubButtons = document.getElementById("giSubButtons");
+    const metricHelpModal = document.getElementById("metricHelpModal");
+    const closeMetricHelpBtn = document.getElementById("closeMetricHelpBtn");
+    const compareModal = document.getElementById("compareModal");
+    const closeCompareBtn = document.getElementById("closeCompareBtn");
+    const compareTitle = document.getElementById("compareTitle");
+    const comparisonScroll = document.getElementById("comparisonScroll");
+    const compareDetail = document.getElementById("compareDetail");
+    const drugDetailModal = document.getElementById("drugDetailModal");
+    const closeDrugDetailBtn = document.getElementById("closeDrugDetailBtn");
+    const drugDetailTitle = document.getElementById("drugDetailTitle");
+    const drugDetailBody = document.getElementById("drugDetailBody");
+    const historyBtn = document.getElementById("historyBtn");
+    const themeBtn = document.getElementById("themeBtn");
+    const themeToast = document.getElementById("themeToast");
+    const historyModal = document.getElementById("historyModal");
+    const closeHistoryBtn = document.getElementById("closeHistoryBtn");
+    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+    const historyTotalViews = document.getElementById("historyTotalViews");
+    const historyDrugCount = document.getElementById("historyDrugCount");
+    const historyDays = document.getElementById("historyDays");
+    const historyList = document.getElementById("historyList");
+
+    let selectedDrugs = [];
+    let currentMode = "pregnancy";
+    let bulkChosen = new Map();
+    let currentComparisonGroup = null;
+
+    function kataToHira(str) {
+      return str.replace(/[\u30a1-\u30f6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+    }
+
     async function sha256Hex(message) {
       const data = new TextEncoder().encode(message);
       const digest = await crypto.subtle.digest("SHA-256", data);
       return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function tryUnlockPin(pinInput, value) {
+      const hashed = await sha256Hex(value);
+      if (hashed !== PIN_HASH) return false;
+      sessionStorage.setItem(PIN_SESSION_KEY, "1");
+      pinInput.value = "";
+      hidePinLock();
+      return true;
     }
 
     function showPinLock() {
@@ -35,12 +157,8 @@ const PIN_HASH = "3472adbbcb9677d1b45365d37d96d1c33217d745567577fd9bd5c2766a2583
       }
 
       try {
-        const hashed = await sha256Hex(value);
-        if (hashed === PIN_HASH) {
-          sessionStorage.setItem(PIN_SESSION_KEY, "1");
-          pinInput.value = "";
-          hidePinLock();
-        } else {
+        const unlocked = await tryUnlockPin(pinInput, value);
+        if (!unlocked) {
           pinError.textContent = "PINが違います。";
           pinInput.select();
         }
@@ -59,12 +177,7 @@ const PIN_HASH = "3472adbbcb9677d1b45365d37d96d1c33217d745567577fd9bd5c2766a2583
       pinInput.addEventListener("input", async () => {
         const value = pinInput.value.trim();
         if (value.length < 4) return;
-        const hashed = await sha256Hex(value);
-        if (hashed === PIN_HASH) {
-          sessionStorage.setItem(PIN_SESSION_KEY, "1");
-          pinInput.value = "";
-          hidePinLock();
-        }
+        await tryUnlockPin(pinInput, value);
       });
 
       if (sessionStorage.getItem(PIN_SESSION_KEY) === "1") {
@@ -705,13 +818,6 @@ const PIN_HASH = "3472adbbcb9677d1b45365d37d96d1c33217d745567577fd9bd5c2766a2583
     }
 
 
-    function splitBulkTerms(value) {
-      return String(value || "")
-        .split(/[\n\r、,，]+/)
-        .map(s => s.trim())
-        .filter(Boolean);
-    }
-
     function bulkChoiceKey(idx, term) {
       return `${idx}:${normalize(term)}`;
     }
@@ -778,7 +884,7 @@ const PIN_HASH = "3472adbbcb9677d1b45365d37d96d1c33217d745567577fd9bd5c2766a2583
     }
 
     function analyzeBulkInput() {
-      const segments = (typeof getBulkTermSegments === "function" ? getBulkTermSegments(bulkInput.value) : splitBulkTerms(bulkInput.value).map(term => ({ term, committed: true })));
+      const segments = getBulkTermSegments(bulkInput.value);
       const previousManualChoices = bulkManualChoices instanceof Map ? bulkManualChoices : new Map();
       bulkChosen = new Map();
 
@@ -900,7 +1006,7 @@ const PIN_HASH = "3472adbbcb9677d1b45365d37d96d1c33217d745567577fd9bd5c2766a2583
 
     function updateBulkAddButton() {
       const ids = [...new Set([...bulkChosen.values()])].filter(id => !selectedDrugs.some(d => d.id === id));
-      const totalTerms = (typeof getBulkTermSegments === "function" ? getBulkTermSegments(bulkInput.value) : splitBulkTerms(bulkInput.value)).length;
+      const totalTerms = getBulkTermSegments(bulkInput.value).length;
       addBulkBtn.disabled = ids.length === 0;
       addBulkBtn.textContent = "結果表示";
       if (totalTerms) {
@@ -916,13 +1022,7 @@ const PIN_HASH = "3472adbbcb9677d1b45365d37d96d1c33217d745567577fd9bd5c2766a2583
       selectedDrugs.push(...drugs);
 
       // 先に結果を確実に再描画
-      if (typeof syncSelectionViews === "function") {
-        syncSelectionViews();
-      } else {
-        renderSelectedChips();
-        if (typeof renderGlobalSummaryV29 === "function") renderGlobalSummaryV29();
-        renderResults();
-      }
+      syncSelectionViews();
 
       // 結果表示：モーダルを強制的に閉じて結果エリアへ移動
       forceBulkResultTransitionV42();
@@ -1349,260 +1449,52 @@ const PIN_HASH = "3472adbbcb9677d1b45365d37d96d1c33217d745567577fd9bd5c2766a2583
     }
 
     function initCategoryBrowser() {
-      if (antibioticCount) antibioticCount.textContent = DRUGS.filter(d => ANTIBIOTIC_GROUPS.some(g => g.match(d))).length;
-      if (antiviralCount) antiviralCount.textContent = DRUGS.filter(d => ANTIVIRAL_GROUPS.some(g => g.match(d))).length;
-      if (analgesicCount) analgesicCount.textContent = DRUGS.filter(d => ANALGESIC_GROUPS.some(g => g.match(d))).length;
-      if (antiallergyCount) antiallergyCount.textContent = DRUGS.filter(d => ANTIALLERGY_GROUPS.some(g => g.match(d))).length;
-      if (diabetesCount) diabetesCount.textContent = DRUGS.filter(d => DIABETES_GROUPS.some(g => g.match(d))).length;
-      if (lipidCount) lipidCount.textContent = DRUGS.filter(d => LIPID_GROUPS.some(g => g.match(d))).length;
-      if (thyroidCount) thyroidCount.textContent = DRUGS.filter(d => THYROID_GROUPS.some(g => g.match(d))).length;
-      if (boneCount) boneCount.textContent = DRUGS.filter(d => BONE_GROUPS.some(g => g.match(d))).length;
-      if (cvCount) cvCount.textContent = DRUGS.filter(d => CV_GROUPS.some(g => g.match(d))).length;
-      if (respCount) respCount.textContent = DRUGS.filter(d => RESP_GROUPS.some(g => g.match(d))).length;
-      if (giCount) giCount.textContent = DRUGS.filter(d => GI_GROUPS.some(g => g.match(d))).length;
+      // カテゴリ定義: 対象グループ・件数表示先・サブカテゴリ欄・開閉ボタンと、
+      // そのカテゴリを開いたときに閉じる他パネル（hides）。
+      // hides の対象はカテゴリごとに異なる従来の個別実装をそのまま引き継いでいる。
+      const categoryDefs = [
+        { groups: ANTIBIOTIC_GROUPS, countEl: antibioticCount, subButtonsEl: antibioticSubButtons, btn: antibioticCategoryBtn, panel: antibioticSubPanel, closeBtn: closeSubPanelBtn,
+          hides: [antiviralSubPanel, analgesicSubPanel, antiallergySubPanel, diabetesSubPanel, lipidSubPanel, thyroidSubPanel, boneSubPanel, cvSubPanel, respSubPanel, giSubPanel] },
+        { groups: ANTIVIRAL_GROUPS, countEl: antiviralCount, subButtonsEl: antiviralSubButtons, btn: antiviralCategoryBtn, panel: antiviralSubPanel, closeBtn: closeAntiviralSubPanelBtn,
+          hides: [antibioticSubPanel, analgesicSubPanel, antiallergySubPanel, diabetesSubPanel, lipidSubPanel, thyroidSubPanel, boneSubPanel, cvSubPanel, respSubPanel, giSubPanel] },
+        { groups: ANALGESIC_GROUPS, countEl: analgesicCount, subButtonsEl: analgesicSubButtons, btn: analgesicCategoryBtn, panel: analgesicSubPanel, closeBtn: closeAnalgesicSubPanelBtn,
+          hides: [antibioticSubPanel, antiviralSubPanel, antiallergySubPanel, diabetesSubPanel, lipidSubPanel, thyroidSubPanel, boneSubPanel, cvSubPanel, respSubPanel, giSubPanel] },
+        { groups: ANTIALLERGY_GROUPS, countEl: antiallergyCount, subButtonsEl: antiallergySubButtons, btn: antiallergyCategoryBtn, panel: antiallergySubPanel, closeBtn: closeAntiallergySubPanelBtn,
+          hides: [antibioticSubPanel, antiviralSubPanel, analgesicSubPanel, cvSubPanel, respSubPanel, giSubPanel] },
+        { groups: DIABETES_GROUPS, countEl: diabetesCount, subButtonsEl: diabetesSubButtons, btn: diabetesCategoryBtn, panel: diabetesSubPanel, closeBtn: closeDiabetesSubPanelBtn,
+          hides: [antibioticSubPanel, antiviralSubPanel, analgesicSubPanel, antiallergySubPanel, cvSubPanel, respSubPanel, giSubPanel] },
+        { groups: LIPID_GROUPS, countEl: lipidCount, subButtonsEl: lipidSubButtons, btn: lipidCategoryBtn, panel: lipidSubPanel, closeBtn: closeLipidSubPanelBtn,
+          hides: [antibioticSubPanel, antiviralSubPanel, analgesicSubPanel, antiallergySubPanel, diabetesSubPanel, cvSubPanel, respSubPanel, giSubPanel] },
+        { groups: THYROID_GROUPS, countEl: thyroidCount, subButtonsEl: thyroidSubButtons, btn: thyroidCategoryBtn, panel: thyroidSubPanel, closeBtn: closeThyroidSubPanelBtn,
+          hides: [antibioticSubPanel, antiviralSubPanel, analgesicSubPanel, antiallergySubPanel, diabetesSubPanel, lipidSubPanel, cvSubPanel, respSubPanel, giSubPanel] },
+        { groups: BONE_GROUPS, countEl: boneCount, subButtonsEl: boneSubButtons, btn: boneCategoryBtn, panel: boneSubPanel, closeBtn: closeBoneSubPanelBtn,
+          hides: [antibioticSubPanel, antiviralSubPanel, analgesicSubPanel, antiallergySubPanel, diabetesSubPanel, lipidSubPanel, thyroidSubPanel, respSubPanel, giSubPanel] },
+        { groups: CV_GROUPS, countEl: cvCount, subButtonsEl: cvSubButtons, btn: cvCategoryBtn, panel: cvSubPanel, closeBtn: closeCvSubPanelBtn,
+          hides: [antibioticSubPanel, antiviralSubPanel, analgesicSubPanel, antiallergySubPanel, diabetesSubPanel, lipidSubPanel, thyroidSubPanel, boneSubPanel, respSubPanel, giSubPanel] },
+        { groups: RESP_GROUPS, countEl: respCount, subButtonsEl: respSubButtons, btn: respCategoryBtn, panel: respSubPanel, closeBtn: closeRespSubPanelBtn,
+          hides: [antibioticSubPanel, antiviralSubPanel, analgesicSubPanel, antiallergySubPanel, diabetesSubPanel, lipidSubPanel, thyroidSubPanel, boneSubPanel, cvSubPanel] },
+        { groups: GI_GROUPS, countEl: giCount, subButtonsEl: giSubButtons, btn: giCategoryBtn, panel: giSubPanel, closeBtn: closeGiSubPanelBtn,
+          hides: [antibioticSubPanel, antiviralSubPanel, analgesicSubPanel, antiallergySubPanel, diabetesSubPanel, lipidSubPanel, thyroidSubPanel, boneSubPanel, cvSubPanel, respSubPanel] }
+      ];
 
-      renderSubcategoryButtons(antibioticSubButtons, ANTIBIOTIC_GROUPS);
-      renderSubcategoryButtons(antiviralSubButtons, ANTIVIRAL_GROUPS);
-      renderSubcategoryButtons(analgesicSubButtons, ANALGESIC_GROUPS);
-      renderSubcategoryButtons(antiallergySubButtons, ANTIALLERGY_GROUPS);
-      renderSubcategoryButtons(diabetesSubButtons, DIABETES_GROUPS);
-      renderSubcategoryButtons(lipidSubButtons, LIPID_GROUPS);
-      renderSubcategoryButtons(thyroidSubButtons, THYROID_GROUPS);
-      renderSubcategoryButtons(boneSubButtons, BONE_GROUPS);
-      renderSubcategoryButtons(cvSubButtons, CV_GROUPS);
-      renderSubcategoryButtons(respSubButtons, RESP_GROUPS);
-      renderSubcategoryButtons(giSubButtons, GI_GROUPS);
+      categoryDefs.forEach(def => {
+        if (def.countEl) def.countEl.textContent = DRUGS.filter(d => def.groups.some(g => g.match(d))).length;
+        renderSubcategoryButtons(def.subButtonsEl, def.groups);
+      });
 
-      if (antibioticCategoryBtn) {
-        antibioticCategoryBtn.addEventListener("click", () => {
-          antibioticSubPanel.hidden = !antibioticSubPanel.hidden;
-          if (antiviralSubPanel) antiviralSubPanel.hidden = true;
-          if (analgesicSubPanel) analgesicSubPanel.hidden = true;
-          if (antiallergySubPanel) antiallergySubPanel.hidden = true;
-          if (diabetesSubPanel) diabetesSubPanel.hidden = true;
-          if (lipidSubPanel) lipidSubPanel.hidden = true;
-          if (thyroidSubPanel) thyroidSubPanel.hidden = true;
-          if (boneSubPanel) boneSubPanel.hidden = true;
-          if (cvSubPanel) cvSubPanel.hidden = true;
-          if (respSubPanel) respSubPanel.hidden = true;
-          if (giSubPanel) giSubPanel.hidden = true;
-        });
-      }
-
-      if (antiviralCategoryBtn) {
-        antiviralCategoryBtn.addEventListener("click", () => {
-          antiviralSubPanel.hidden = !antiviralSubPanel.hidden;
-          if (antibioticSubPanel) antibioticSubPanel.hidden = true;
-          if (analgesicSubPanel) analgesicSubPanel.hidden = true;
-          if (antiallergySubPanel) antiallergySubPanel.hidden = true;
-          if (diabetesSubPanel) diabetesSubPanel.hidden = true;
-          if (lipidSubPanel) lipidSubPanel.hidden = true;
-          if (thyroidSubPanel) thyroidSubPanel.hidden = true;
-          if (boneSubPanel) boneSubPanel.hidden = true;
-          if (cvSubPanel) cvSubPanel.hidden = true;
-          if (respSubPanel) respSubPanel.hidden = true;
-          if (giSubPanel) giSubPanel.hidden = true;
-        });
-      }
-
-      if (analgesicCategoryBtn) {
-        analgesicCategoryBtn.addEventListener("click", () => {
-          analgesicSubPanel.hidden = !analgesicSubPanel.hidden;
-          if (antibioticSubPanel) antibioticSubPanel.hidden = true;
-          if (antiviralSubPanel) antiviralSubPanel.hidden = true;
-          if (antiallergySubPanel) antiallergySubPanel.hidden = true;
-          if (diabetesSubPanel) diabetesSubPanel.hidden = true;
-          if (lipidSubPanel) lipidSubPanel.hidden = true;
-          if (thyroidSubPanel) thyroidSubPanel.hidden = true;
-          if (boneSubPanel) boneSubPanel.hidden = true;
-          if (cvSubPanel) cvSubPanel.hidden = true;
-          if (respSubPanel) respSubPanel.hidden = true;
-          if (giSubPanel) giSubPanel.hidden = true;
-        });
-      }
-
-      if (antiallergyCategoryBtn) {
-        antiallergyCategoryBtn.addEventListener("click", () => {
-          antiallergySubPanel.hidden = !antiallergySubPanel.hidden;
-          if (antibioticSubPanel) antibioticSubPanel.hidden = true;
-          if (antiviralSubPanel) antiviralSubPanel.hidden = true;
-          if (analgesicSubPanel) analgesicSubPanel.hidden = true;
-          if (cvSubPanel) cvSubPanel.hidden = true;
-          if (respSubPanel) respSubPanel.hidden = true;
-          if (giSubPanel) giSubPanel.hidden = true;
-        });
-      }
-
-      if (diabetesCategoryBtn) {
-        diabetesCategoryBtn.addEventListener("click", () => {
-          diabetesSubPanel.hidden = !diabetesSubPanel.hidden;
-          if (antibioticSubPanel) antibioticSubPanel.hidden = true;
-          if (antiviralSubPanel) antiviralSubPanel.hidden = true;
-          if (analgesicSubPanel) analgesicSubPanel.hidden = true;
-          if (antiallergySubPanel) antiallergySubPanel.hidden = true;
-          if (cvSubPanel) cvSubPanel.hidden = true;
-          if (respSubPanel) respSubPanel.hidden = true;
-          if (giSubPanel) giSubPanel.hidden = true;
-        });
-      }
-
-      if (lipidCategoryBtn) {
-        lipidCategoryBtn.addEventListener("click", () => {
-          lipidSubPanel.hidden = !lipidSubPanel.hidden;
-          if (antibioticSubPanel) antibioticSubPanel.hidden = true;
-          if (antiviralSubPanel) antiviralSubPanel.hidden = true;
-          if (analgesicSubPanel) analgesicSubPanel.hidden = true;
-          if (antiallergySubPanel) antiallergySubPanel.hidden = true;
-          if (diabetesSubPanel) diabetesSubPanel.hidden = true;
-          if (cvSubPanel) cvSubPanel.hidden = true;
-          if (respSubPanel) respSubPanel.hidden = true;
-          if (giSubPanel) giSubPanel.hidden = true;
-        });
-      }
-
-      if (thyroidCategoryBtn) {
-        thyroidCategoryBtn.addEventListener("click", () => {
-          thyroidSubPanel.hidden = !thyroidSubPanel.hidden;
-          if (antibioticSubPanel) antibioticSubPanel.hidden = true;
-          if (antiviralSubPanel) antiviralSubPanel.hidden = true;
-          if (analgesicSubPanel) analgesicSubPanel.hidden = true;
-          if (antiallergySubPanel) antiallergySubPanel.hidden = true;
-          if (diabetesSubPanel) diabetesSubPanel.hidden = true;
-          if (lipidSubPanel) lipidSubPanel.hidden = true;
-          if (cvSubPanel) cvSubPanel.hidden = true;
-          if (respSubPanel) respSubPanel.hidden = true;
-          if (giSubPanel) giSubPanel.hidden = true;
-        });
-      }
-
-      if (boneCategoryBtn) {
-        boneCategoryBtn.addEventListener("click", () => {
-          boneSubPanel.hidden = !boneSubPanel.hidden;
-          if (antibioticSubPanel) antibioticSubPanel.hidden = true;
-          if (antiviralSubPanel) antiviralSubPanel.hidden = true;
-          if (analgesicSubPanel) analgesicSubPanel.hidden = true;
-          if (antiallergySubPanel) antiallergySubPanel.hidden = true;
-          if (diabetesSubPanel) diabetesSubPanel.hidden = true;
-          if (lipidSubPanel) lipidSubPanel.hidden = true;
-          if (thyroidSubPanel) thyroidSubPanel.hidden = true;
-          if (respSubPanel) respSubPanel.hidden = true;
-          if (giSubPanel) giSubPanel.hidden = true;
-        });
-      }
-
-      if (closeSubPanelBtn) {
-        closeSubPanelBtn.addEventListener("click", () => {
-          antibioticSubPanel.hidden = true;
-        });
-      }
-
-      if (closeAntiviralSubPanelBtn) {
-        closeAntiviralSubPanelBtn.addEventListener("click", () => {
-          antiviralSubPanel.hidden = true;
-        });
-      }
-
-      if (closeAnalgesicSubPanelBtn) {
-        closeAnalgesicSubPanelBtn.addEventListener("click", () => {
-          analgesicSubPanel.hidden = true;
-        });
-      }
-
-      if (closeAntiallergySubPanelBtn) {
-        closeAntiallergySubPanelBtn.addEventListener("click", () => {
-          antiallergySubPanel.hidden = true;
-        });
-      }
-
-      if (closeDiabetesSubPanelBtn) {
-        closeDiabetesSubPanelBtn.addEventListener("click", () => {
-          diabetesSubPanel.hidden = true;
-        });
-      }
-
-      if (closeLipidSubPanelBtn) {
-        closeLipidSubPanelBtn.addEventListener("click", () => {
-          lipidSubPanel.hidden = true;
-        });
-      }
-
-      if (closeThyroidSubPanelBtn) {
-        closeThyroidSubPanelBtn.addEventListener("click", () => {
-          thyroidSubPanel.hidden = true;
-        });
-      }
-
-      if (closeBoneSubPanelBtn) {
-        closeBoneSubPanelBtn.addEventListener("click", () => {
-          boneSubPanel.hidden = true;
-        });
-      }
-
-      if (cvCategoryBtn) {
-        cvCategoryBtn.addEventListener("click", () => {
-          cvSubPanel.hidden = !cvSubPanel.hidden;
-          if (antibioticSubPanel) antibioticSubPanel.hidden = true;
-          if (antiviralSubPanel) antiviralSubPanel.hidden = true;
-          if (analgesicSubPanel) analgesicSubPanel.hidden = true;
-          if (antiallergySubPanel) antiallergySubPanel.hidden = true;
-          if (diabetesSubPanel) diabetesSubPanel.hidden = true;
-          if (lipidSubPanel) lipidSubPanel.hidden = true;
-          if (thyroidSubPanel) thyroidSubPanel.hidden = true;
-          if (boneSubPanel) boneSubPanel.hidden = true;
-          if (respSubPanel) respSubPanel.hidden = true;
-          if (giSubPanel) giSubPanel.hidden = true;
-        });
-      }
-
-      if (closeCvSubPanelBtn) {
-        closeCvSubPanelBtn.addEventListener("click", () => {
-          cvSubPanel.hidden = true;
-        });
-      }
-
-
-      if (respCategoryBtn) {
-        respCategoryBtn.addEventListener("click", () => {
-          respSubPanel.hidden = !respSubPanel.hidden;
-          if (antibioticSubPanel) antibioticSubPanel.hidden = true;
-          if (antiviralSubPanel) antiviralSubPanel.hidden = true;
-          if (analgesicSubPanel) analgesicSubPanel.hidden = true;
-          if (antiallergySubPanel) antiallergySubPanel.hidden = true;
-          if (diabetesSubPanel) diabetesSubPanel.hidden = true;
-          if (lipidSubPanel) lipidSubPanel.hidden = true;
-          if (thyroidSubPanel) thyroidSubPanel.hidden = true;
-          if (boneSubPanel) boneSubPanel.hidden = true;
-          if (cvSubPanel) cvSubPanel.hidden = true;
-        });
-      }
-
-      if (closeRespSubPanelBtn) {
-        closeRespSubPanelBtn.addEventListener("click", () => {
-          respSubPanel.hidden = true;
-        });
-      }
-
-      if (giCategoryBtn) {
-        giCategoryBtn.addEventListener("click", () => {
-          giSubPanel.hidden = !giSubPanel.hidden;
-          if (antibioticSubPanel) antibioticSubPanel.hidden = true;
-          if (antiviralSubPanel) antiviralSubPanel.hidden = true;
-          if (analgesicSubPanel) analgesicSubPanel.hidden = true;
-          if (antiallergySubPanel) antiallergySubPanel.hidden = true;
-          if (diabetesSubPanel) diabetesSubPanel.hidden = true;
-          if (lipidSubPanel) lipidSubPanel.hidden = true;
-          if (thyroidSubPanel) thyroidSubPanel.hidden = true;
-          if (boneSubPanel) boneSubPanel.hidden = true;
-          if (cvSubPanel) cvSubPanel.hidden = true;
-          if (respSubPanel) respSubPanel.hidden = true;
-        });
-      }
-
-      if (closeGiSubPanelBtn) {
-        closeGiSubPanelBtn.addEventListener("click", () => {
-          giSubPanel.hidden = true;
-        });
-      }
+      categoryDefs.forEach(def => {
+        if (def.btn) {
+          def.btn.addEventListener("click", () => {
+            def.panel.hidden = !def.panel.hidden;
+            def.hides.forEach(other => { if (other) other.hidden = true; });
+          });
+        }
+        if (def.closeBtn) {
+          def.closeBtn.addEventListener("click", () => {
+            def.panel.hidden = true;
+          });
+        }
+      });
 
       closeCompareBtn.addEventListener("click", closeComparison);
       compareModal.addEventListener("click", event => {
@@ -2011,7 +1903,7 @@ const PIN_HASH = "3472adbbcb9677d1b45365d37d96d1c33217d745567577fd9bd5c2766a2583
 
 // Network-first service worker registration.
     // ブラウザ表示・ホーム画面追加後のWebアプリ表示のどちらでも、起動時に更新確認します。
-    const APP_VERSION = "20260505-1908";
+    const APP_VERSION = "20261209-0900";
 
     if ("serviceWorker" in navigator) {
       let refreshing = false;

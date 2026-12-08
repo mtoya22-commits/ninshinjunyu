@@ -1,3 +1,7 @@
+/* 妊娠・授乳中 薬剤チェック: 薬剤マスタデータ
+   1レコード = d(id, className, detailKey, ingredientJa, ingredientEn, brands,
+                 pregnancyInsert, lactationInsert, pregnancySummary, lactationSummary)
+   アプリの共有状態・DOM参照は app.js の冒頭に分離した。 */
 var DRUGS = [
   d("amoxicillin", "ペニシリン系", "penicillin", "アモキシシリン", "amoxicillin", ["サワシリン"], "有益性", "添文③", "使用可", "使用可"),
   d("amoxicillin-clavulanate", "ペニシリン系", "penicillin", "アモキシシリン・クラブラン酸", "amoxicillin / clavulanate", ["オーグメンチン", "クラバモックス"], "有益性", "添文③", "使用可", "使用可"),
@@ -315,67 +319,4 @@ var DRUGS = [
     function d(id, className, detailKey, ingredientJa, ingredientEn, brands, pregnancyInsert, lactationInsert, pregnancySummary, lactationSummary) {
       const searchTerms = [ingredientJa, ingredientEn, className, ...brands];
       return { id, className, detailKey, ingredientJa, ingredientEn, brands, pregnancyInsert, lactationInsert, pregnancySummary, lactationSummary, searchTerms };
-    }
-
-    const input = document.getElementById("searchInput");
-    const suggestionsEl = document.getElementById("suggestions");
-    const resultEl = document.getElementById("result");
-    const clearBtn = document.getElementById("clearBtn");
-    const classButtonsEl = document.getElementById("classButtons");
-    const selectedChipsEl = document.getElementById("selectedChips");
-    const selectedCountEl = document.getElementById("selectedCount");
-    const auditBtn = document.getElementById("auditBtn");
-    const clearSelectedBtn = document.getElementById("clearSelectedBtn");
-    const searchStatusEl = document.getElementById("searchStatus");
-    const bottomAuditBtn = document.getElementById("bottomAuditBtn");
-    const bottomSelectedCountEl = document.getElementById("bottomSelectedCount");
-    const collapseSearchBtn = document.getElementById("collapseSearchBtn");
-    const searchBody = document.getElementById("searchBody");
-    const modePregnancyBtn = document.getElementById("modePregnancyBtn");
-    const modeLactationBtn = document.getElementById("modeLactationBtn");
-    const openBulkBtn = document.getElementById("openBulkBtn");
-    const bulkModal = document.getElementById("bulkModal");
-    const closeBulkBtn = document.getElementById("closeBulkBtn");
-    const cancelBulkBtn = document.getElementById("cancelBulkBtn");
-    const bulkInput = document.getElementById("bulkInput");
-    const bulkStatus = document.getElementById("bulkStatus");
-    const bulkPreview = document.getElementById("bulkPreview");
-    const addBulkBtn = document.getElementById("addBulkBtn");
-    const recentDrugsEl = document.getElementById("recentDrugs");
-    const antibioticCategoryBtn = document.getElementById("antibioticCategoryBtn");
-    const antibioticCount = document.getElementById("antibioticCount");
-    const antibioticSubPanel = document.getElementById("antibioticSubPanel");
-    const closeSubPanelBtn = document.getElementById("closeSubPanelBtn");
-    const antibioticSubButtons = document.getElementById("antibioticSubButtons");
-    const antiviralCategoryBtn = document.getElementById("antiviralCategoryBtn");
-    const antiviralCount = document.getElementById("antiviralCount");
-    const antiviralSubPanel = document.getElementById("antiviralSubPanel");
-    const closeAntiviralSubPanelBtn = document.getElementById("closeAntiviralSubPanelBtn");
-    const antiviralSubButtons = document.getElementById("antiviralSubButtons");
-    const compareModal = document.getElementById("compareModal");
-    const closeCompareBtn = document.getElementById("closeCompareBtn");
-    const compareTitle = document.getElementById("compareTitle");
-    const comparisonScroll = document.getElementById("comparisonScroll");
-    const compareDetail = document.getElementById("compareDetail");
-    const drugDetailModal = document.getElementById("drugDetailModal");
-    const closeDrugDetailBtn = document.getElementById("closeDrugDetailBtn");
-    const drugDetailTitle = document.getElementById("drugDetailTitle");
-    const drugDetailBody = document.getElementById("drugDetailBody");
-    const historyBtn = document.getElementById("historyBtn");
-    const themeBtn = document.getElementById("themeBtn");
-    const themeToast = document.getElementById("themeToast");
-    const historyModal = document.getElementById("historyModal");
-    const closeHistoryBtn = document.getElementById("closeHistoryBtn");
-    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
-    const historyTotalViews = document.getElementById("historyTotalViews");
-    const historyDrugCount = document.getElementById("historyDrugCount");
-    const historyDays = document.getElementById("historyDays");
-    const historyList = document.getElementById("historyList");
-
-    let selectedDrugs = [];
-    let currentMode = "pregnancy";
-    let bulkChosen = new Map();
-
-    function kataToHira(str) {
-      return str.replace(/[\u30a1-\u30f6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
     }
