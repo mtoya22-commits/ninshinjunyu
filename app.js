@@ -462,7 +462,7 @@ const PIN_HASH = "3472adbbcb9677d1b45365d37d96d1c33217d745567577fd9bd5c2766a2583
                   <span class="alt-src">${escapeHtml(drug.brands[0])}</span>
                   <span class="alt-sep">→</span>
                   <div class="alt-row-chips">
-                    ${alts.drugs.map(d => `<button type="button" class="alt-chip" data-add-alt="${escapeHtml(d.id)}">${escapeHtml(d.brands[0])}<small>${escapeHtml(d.ingredientJa)}</small></button>`).join("")}
+                    ${alts.drugs.map(d => `<button type="button" class="alt-chip" data-add-alt="${escapeHtml(d.id)}"><span class="alt-chip-brand">${escapeHtml(d.brands[0])}</span><span class="alt-chip-meta">${escapeHtml(d.ingredientJa)}</span></button>`).join("")}
                   </div>
                 </div>`;
             }).filter(Boolean);
